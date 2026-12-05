@@ -118,7 +118,7 @@ ${g.map(x=>`<div class="card"><div class="row"><h3>${esc(x.name)}</h3><button cl
 <div class="card"><h3>Ideia de encontro virtual</h3><div class="big">${esc(IDEAS[iIdx])}</div><div class="row"><button data-a="ri">Outra ideia</button><button class="g" data-a="cp">Copiar convite</button></div></div></div></section>
 <section id="memorias"><div class="row"><h2>Linha do tempo</h2><button data-a="addM">+ Momento</button></div><div class="tl">
 ${[...S.mem].sort((a,b)=>a.date.localeCompare(b.date)).map(m=>`<div><div class="sm">${pd(m.date).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})}</div>${esc(m.text)} <button class="x" aria-label="Excluir" data-a="delM" data-m="${m.id}">×</button></div>`).join('')}</div></section>
-<footer>Feito com carinho 💗 · versão 6</footer>`;tick()}
+<footer>Feito com carinho 💗 · versão 7</footer>`;tick()}
 
 function cal(){const y=calM.getFullYear(),m=calM.getMonth(),n=new Date(y,m+1,0).getDate(),hj=z(new Date()).getTime();
 let h=['D','S','T','Q','Q','S','S'].map(x=>`<div class="h">${x}</div>`).join('')+'<div></div>'.repeat(calM.getDay());
@@ -132,8 +132,9 @@ return`<div class="card"><h3>${n}</h3><div class="sm">${t.toLocaleDateString('pt
 setInterval(tick,1000);
 
 const G=id=>S.groups.find(x=>x.id===id);
-const enc=o=>'CANTINHO1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-const dec=t=>{t=String(t).trim();if(!t.startsWith('CANTINHO1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(10).replace(/\s/g,'')))));if(!o||!['guia','tudo'].includes(o.k))throw 0;return o};
+const enc=o=>'CANTINHO1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))+'~';
+const dec=t=>{const m=String(t).match(/CANTINHO1:([A-Za-z0-9+\/_=\s-]+)/);if(!m)throw 'fmt';let b=m[1].replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'');while(b.length%4)b+='=';let o;try{o=JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){throw 'cut'}if(!o||!['guia','tudo'].includes(o.k)||!o.d)throw 'cut';return o};
+function showCode(c,t){const d=$('#dlg');d.innerHTML=`<h3>${t}</h3><p class="sm">Copie o texto inteiro e cole em <b>Colar código</b> no outro aparelho. Se o botão não copiar, segure o texto e escolha Copiar.</p><textarea id="cv" readonly style="min-height:120px;word-break:break-all">${esc(c)}</textarea><div class="btns"><button class="g" onclick="dlg.close()">Fechar</button><button id="cb">Copiar</button></div>`;d.showModal();const ta=$('#cv');ta.focus();ta.select();$('#cb').onclick=async()=>{await copyText(c);ta.select();toast('Copiado!')}}
 async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}}
 function mergeGroups(list){(list||[]).forEach(g=>{const ex=S.groups.find(x=>x.name===g.name);if(ex)g.items.forEach(i=>{if(!ex.items.includes(i))ex.items.push(i)});else S.groups.push({id:uid(),name:g.name,items:[...g.items]})})}
 
@@ -153,10 +154,10 @@ async cp(){const t=`Oi, amor! 💕 Que tal ${IDEAS[iIdx]}? Me diz um horário qu
 addM(){ask('Novo momento',[{k:'date',l:'Data',t:'date',v:new Date().toISOString().slice(0,10)},{k:'text',l:'O que aconteceu?',v:'',area:1}],v=>{S.mem.push({id:uid(),...v});save()})},
 delM(d){S.mem=S.mem.filter(m=>m.id!==d.m);save()},
 sync(){syncDlg()},
-async cg(){await copyText(enc({k:'guia',d:S.groups}));toast('Código do "Sobre ela" copiado!')},
-async ct(){const{code,...d}=S;await copyText(enc({k:'tudo',d}));toast('Código de tudo copiado! Inclui dados do ciclo.')},
+cg(){showCode(enc({k:'guia',d:S.groups}),'Código do "Sobre ela"')},
+ct(){const{code,...d}=S;showCode(enc({k:'tudo',d}),'Código de tudo (inclui dados do ciclo)')},
 paste(){const r=`<label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="radio" name="m" value="add" checked style="width:auto;margin:0">Adicionar ao que já tenho</label><label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="radio" name="m" value="rep" style="width:auto;margin:0">Substituir o que tenho</label>`;
-ask('Colar código',[{k:'c',l:'Código copiado do outro aparelho',v:'',area:1}],v=>{let o;try{o=dec(v.c)}catch(e){toast('Código inválido: cole o texto inteiro, começando por CANTINHO1:');return}
+ask('Colar código',[{k:'c',l:'Código copiado do outro aparelho',v:'',area:1}],v=>{let o;try{o=dec(v.c)}catch(e){const t=String(v.c).trim();toast(e==='cut'?'Código incompleto: faltou parte do texto. Copie de novo, inteiro.':/^cantinho-[a-z0-9]{6,}$/i.test(t)?'Isso é o código de sincronização. Aqui vai o código que começa com CANTINHO1:':'Código inválido: precisa começar com CANTINHO1:');return}
 if(o.k==='guia'){if(v.m==='rep')S.groups=o.d.map(g=>({...g,id:uid()}));else mergeGroups(o.d)}
 else{const d=o.d;if(v.m==='rep'){const code=S.code;S=Object.assign(structuredClone(DEF),d,{code})}else{mergeGroups(d.groups);(d.reasons||[]).forEach(x=>{if(!S.reasons.includes(x))S.reasons.push(x)});(d.mem||[]).forEach(m=>{if(!S.mem.some(y=>y.date===m.date&&y.text===m.text))S.mem.push({...m,id:uid()})})}}
 save();toast('Código aplicado!')},r)}};
