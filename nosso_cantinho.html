@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nosso Cantinho</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1f1226;--sf:#2e1b38;--sf2:#3b2448;--tx:#f8ecf1;--mu:#c4aab9;--ac:#ff7a9c;--lil:#b9a2ff;--mens:#ff5d73;--fert:#4fd1a1;--ov:#ffd166;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#4a2150 0,transparent 60%),var(--bg);color:var(--tx);font:16px/1.55 'DM Sans',system-ui,sans-serif;padding:env(safe-area-inset-top) 0 40px}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;margin:0}
+.w{max-width:980px;margin:auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:5;background:#1f1226ee;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;align-items:center}
+nav a{color:var(--mu);text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap;font-size:14px}nav a:hover{background:var(--sf);color:var(--tx)}
+nav .sp{flex:1}
+section{padding:42px 0 6px}section>h2{font-size:28px;margin-bottom:14px}
+.hero{text-align:center;padding:54px 0 20px}
+.hero h1{font-size:clamp(38px,8vw,68px);line-height:1.05}
+.hero p{color:var(--mu);margin:8px 0 0}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px auto 10px;max-width:640px}
+.cnt div{background:var(--sf);border-radius:var(--r);padding:16px 4px}
+.cnt b{display:block;font:400 clamp(30px,7vw,48px)/1 'Young Serif',serif;color:var(--ac);font-variant-numeric:tabular-nums}
+.cnt span{color:var(--mu);font-size:13px}
+.card{background:var(--sf);border-radius:var(--r);padding:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.ms{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.bar{height:8px;border-radius:9px;background:#ffffff1c;overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lil),var(--ac))}
+.sm{color:var(--mu);font-size:13px}
+button{font:inherit;cursor:pointer;border:0;border-radius:99px;padding:8px 16px;background:var(--ac);color:#2a0f1c;font-weight:700}
+button.g{background:var(--sf2);color:var(--tx);font-weight:500}button.x{background:none;color:var(--mu);padding:2px 8px;font-size:18px;line-height:1}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--lil);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{background:var(--sf2);border-radius:99px;padding:3px 4px 3px 12px;display:inline-flex;align-items:center;gap:2px}
+.chip a{cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.phase{border-left:6px solid var(--lil)}
+.phase h3{font-size:24px}.phase ul{margin:8px 0;padding-left:20px}
+.warn{font-size:13px;color:var(--mu);margin-top:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .h{color:var(--mu);font-size:12px;padding:4px 0}
+.cal .d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:14px;background:#ffffff0a}
+.cal .d.mens{background:var(--mens);color:#2a0710}.cal .d.fert{background:#4fd1a133;color:var(--fert)}.cal .d.ov{background:var(--ov);color:#2a2000;font-weight:700}
+.cal .d.hoje{outline:2px solid var(--tx)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mu);margin-top:10px}.lg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #ffffff14}th{color:var(--mu);font-weight:500}
+.tw{overflow-x:auto}
+.big{font:400 clamp(20px,4vw,28px)/1.3 'Young Serif',serif;min-height:3.9em;display:flex;align-items:center}
+.tl{border-left:2px solid var(--lil);margin-left:8px;padding-left:18px}
+.tl>div{position:relative;margin-bottom:16px}.tl>div:before{content:"";position:absolute;left:-26px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--ac)}
+dialog{border:0;border-radius:var(--r);background:var(--sf);color:var(--tx);padding:22px;width:min(440px,92vw)}dialog::backdrop{background:#000a}
+dialog label{display:block;margin:12px 0 0;font-size:13px;color:var(--mu)}
+input,textarea{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px solid #ffffff2a;border-radius:10px;padding:9px;margin-top:4px}textarea{min-height:80px}
+.btns{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+footer{text-align:center;color:var(--mu);font-size:13px;padding-top:40px}
+@media(max-width:520px){.cnt{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<nav><div class="w"><a href="#inicio">Início</a><a href="#marcos">Marcos</a><a href="#guia">Sobre ela</a><a href="#ciclo">Ciclo</a><a href="#surpresas">Surpresas</a><a href="#memorias">Memórias</a><span class="sp"></span><button class="g" data-a="sync" id="syncBtn">Sincronizar</button></div></nav>
+<main class="w" id="app"></main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>
+/* ===== FIREBASE: cole aqui a config do seu projeto (Console Firebase > Configurações > Seus apps > Web). Deixe null para usar só localStorage. ===== */
+const FIREBASE_CONFIG = null; // ex.: {apiKey:"...",authDomain:"...",projectId:"...",appId:"..."}
+
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEF={title:'Nosso Cantinho',n1:'Eu',n2:'Ela',start:'2026-11-28T00:00',
+groups:[['Comidas & Doces','🍫'],['Filmes','🎬'],['Séries & Jogos','🎮'],['Músicas & Vibes','🎧'],['O Que Faz Ela Sorrir','😊']].map(([n,e])=>({id:uid(),name:e+' '+n,items:[]})),
+cycle:{last:'2026-12-02',len:28,flow:5},
+reasons:['Seu sorriso muda o meu dia inteiro.','Você me escuta de verdade.','Sua risada é meu som favorito.','Com você, até o silêncio é bom.'],
+mem:[{id:uid(),date:'2026-11-28',text:'O começo da nossa história 💕'}],t:0,code:''};
+let S=(()=>{try{return Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem('cantinho')||'{}'))}catch(e){return structuredClone(DEF)}})();
+const store=()=>{try{localStorage.setItem('cantinho',JSON.stringify(S))}catch(e){}};
+const save=()=>{S.t=Date.now();store();push();render()};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+/* diálogo genérico */
+function ask(title,fields,ok,extra){const d=$('#dlg');
+d.innerHTML=`<form><h3>${title}</h3>${fields.map(f=>`<label>${f.l}${f.area?`<textarea name="${f.k}">${esc(f.v)}</textarea>`:`<input name="${f.k}" type="${f.t||'text'}" value="${esc(f.v)}" ${f.min?`min="${f.min}" max="${f.max}"`:''} required>`}</label>`).join('')}${extra||''}<div class="btns"><button type="button" class="g" onclick="dlg.close()">Cancelar</button><button>Salvar</button></div></form>`;
+d.querySelector('form').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));d.close();ok(v)};d.showModal()}
+
+/* ciclo */
+const D=864e5,pd=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)},z=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()),add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fd=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+function info(date){const c=S.cycle,L=+c.len,F=+c.flow,last=pd(c.last),off=Math.round((z(date)-last)/D),i=((off%L)+L)%L,ov=L-14;
+const ph=i<F?'mens':i===ov?'ov':(i>=ov-5&&i<=ov+1)?'fert':i<ov-5?'fol':'lut';return{i,ph,ov,L,F,cs:add(date,-i)}}
+const PH={mens:['Menstruação','var(--mens)','Fluxo e possível cansaço ou cólica.',['Pergunte se ela quer colo, chá quente ou bolsa térmica.','Ofereça-se para pedir a comida favorita dela.','Sem pressão: um "tô aqui" já vale muito.']],
+fol:['Fase folicular','var(--lil)','Energia e humor tendem a subir.',['Boa hora para planejar algo animado a dois.','Elogie e puxe papo sobre planos e sonhos.']],
+fert:['Janela fértil','var(--fert)','Dias de maior chance de gravidez.',['Se não querem gravidez, use método contraceptivo confiável.','Ela pode estar mais disposta e sociável.']],
+ov:['Ovulação (estimada)','var(--ov)','Dia estimado de maior fertilidade.',['Atenção redobrada à proteção se não planejam gravidez.','Aproveite a boa energia com um encontro especial.']],
+lut:['Fase lútea / TPM','var(--ac)','Pode vir sensibilidade, irritação, inchaço e vontade de doce.',['Paciência extra, sem levar o humor para o lado pessoal.','Chocolate, carinho e mensagens doces ajudam.','Evite discussões longas se ela estiver no limite.']]};
+let calM=new Date();calM=new Date(calM.getFullYear(),calM.getMonth(),1);
+
+/* ideias */
+const IDEAS=['uma sessão de cinema sincronizado (play no mesmo segundo, chamada aberta)','uma noite de jogos online a dois','montar uma playlist a dois, uma música cada','jantar por vídeo, cada um pedindo o mesmo prato','assistir a um episódio de série juntos e comentar na hora','uma chamada só para dormir juntinhos','um tour virtual por um museu ou cidade que queremos visitar','cozinhar a mesma receita em chamada','uma noite de perguntas ("36 perguntas para se apaixonar")','cartas escritas à mão para trocar quando nos vermos'];
+let rIdx=-1,iIdx=0;
+
+function render(){
+const st=new Date(S.start),g=S.groups,ci=info(new Date()),p=PH[ci.ph],nx=add(ci.cs,ci.L),dn=Math.round((nx-z(new Date()))/D);
+document.title=S.title;
+$('#app').innerHTML=`
+<section id="inicio" class="hero"><h1>${esc(S.title)}</h1><p>${esc(S.n1)} 💕 ${esc(S.n2)} · desde ${st.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})}</p>
+<div class="cnt"><div><b id="cd">0</b><span>dias</span></div><div><b id="ch">0</b><span>horas</span></div><div><b id="cm">0</b><span>minutos</span></div><div><b id="cs">0</b><span>segundos</span></div></div>
+<button class="g" data-a="cfg">Personalizar</button></section>
+<section id="marcos"><h2>Próximos marcos</h2><div class="ms" id="ms"></div></section>
+<section id="guia"><div class="row"><h2>Sobre ela</h2><button data-a="addG">+ Categoria</button></div><div class="grid">
+${g.map(x=>`<div class="card"><div class="row"><h3>${esc(x.name)}</h3><button class="x" title="Excluir categoria" data-a="delG" data-g="${x.id}">🗑</button></div>
+<div class="chips">${x.items.length?x.items.map((t,i)=>`<span class="chip"><a data-a="edI" data-g="${x.id}" data-i="${i}" title="Editar" tabindex="0">${esc(t)}</a><button class="x" aria-label="Remover" data-a="delI" data-g="${x.id}" data-i="${i}">×</button></span>`).join(''):'<span class="sm">Nada ainda. Descubra e anote!</span>'}</div>
+<button class="g" data-a="addI" data-g="${x.id}">+ Adicionar</button></div>`).join('')}</div></section>
+<section id="ciclo"><div class="row"><h2>Ciclo e fases</h2><button data-a="cyc">Ajustar datas do ciclo</button></div>
+<div class="card phase" style="border-color:${p[1]}"><div class="sm">Hoje · dia ${ci.i+1} do ciclo · próxima menstruação ${dn>0?`em ${dn} dia${dn>1?'s':''}`:'hoje'} (${fd(nx)})</div><h3>${p[0]}</h3><p style="margin:4px 0">${p[2]}</p><ul>${p[3].map(t=>`<li>${t}</li>`).join('')}</ul>
+<div class="warn">⚠️ A tabelinha é só uma estimativa e não substitui métodos contraceptivos. Ciclos variam, e atrasos ou irregularidades são comuns.</div></div>
+<div class="card" style="margin-top:14px"><div class="row"><button class="g" data-a="pm" aria-label="Mês anterior">‹</button><b style="text-transform:capitalize">${calM.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</b><button class="g" data-a="nm" aria-label="Próximo mês">›</button></div><div class="cal" style="margin-top:10px">${cal()}</div>
+<div class="lg"><span><i style="background:var(--mens)"></i>Menstruação</span><span><i style="background:#4fd1a155"></i>Janela fértil</span><span><i style="background:var(--ov)"></i>Ovulação</span></div></div>
+<div class="card tw" style="margin-top:14px"><h3 style="margin-bottom:6px">Próximos 3 ciclos</h3><table><tr><th>Início</th><th>Fim do fluxo</th><th>Janela fértil</th><th>Ovulação</th></tr>${[1,2,3].map(k=>{const s=add(ci.cs,ci.L*k),o=add(s,ci.ov);return`<tr><td>${fd(s)}</td><td>${fd(add(s,ci.F-1))}</td><td>${fd(add(o,-5))} a ${fd(add(o,1))}</td><td>${fd(o)}</td></tr>`}).join('')}</table></div></section>
+<section id="surpresas"><h2>Surpresas</h2><div class="grid">
+<div class="card"><h3>Por que eu gosto de você</h3><div class="big" id="rs">${rIdx>=0?esc(S.reasons[rIdx]):'Toque para sortear um motivo ✨'}</div><div class="row"><button data-a="rr">Sortear outro</button><button class="g" data-a="addR">+ Novo motivo</button></div></div>
+<div class="card"><h3>Ideia de encontro virtual</h3><div class="big">${esc(IDEAS[iIdx])}</div><div class="row"><button data-a="ri">Outra ideia</button><button class="g" data-a="cp">Copiar convite</button></div></div></div></section>
+<section id="memorias"><div class="row"><h2>Linha do tempo</h2><button data-a="addM">+ Momento</button></div><div class="tl">
+${[...S.mem].sort((a,b)=>a.date.localeCompare(b.date)).map(m=>`<div><div class="sm">${pd(m.date).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})}</div>${esc(m.text)} <button class="x" aria-label="Excluir" data-a="delM" data-m="${m.id}">×</button></div>`).join('')}</div></section>
+<footer>Feito com carinho 💗</footer>`;tick()}
+
+function cal(){const y=calM.getFullYear(),m=calM.getMonth(),n=new Date(y,m+1,0).getDate(),hj=z(new Date()).getTime();
+let h=['D','S','T','Q','Q','S','S'].map(x=>`<div class="h">${x}</div>`).join('')+'<div></div>'.repeat(calM.getDay());
+for(let d=1;d<=n;d++){const dt=new Date(y,m,d),c=info(dt).ph;h+=`<div class="d ${c==='mens'||c==='fert'||c==='ov'?c:''} ${dt.getTime()===hj?'hoje':''}">${d}</div>`}return h}
+
+function tick(){const st=new Date(S.start),now=new Date();let s=Math.max(0,Math.floor((now-st)/1e3));
+const set=(i,v)=>{const e=$(i);if(e)e.textContent=v};set('#cd',Math.floor(s/86400));set('#ch',Math.floor(s%86400/3600));set('#cm',Math.floor(s%3600/60));set('#cs',s%60);
+const ms=$('#ms');if(ms)ms.innerHTML=[[1,'1 mês'],[3,'3 meses'],[6,'6 meses'],[12,'1 ano']].map(([k,n])=>{const t=new Date(st);t.setMonth(t.getMonth()+k);const pr=Math.min(1,Math.max(0,(now-st)/(t-st))),l=t-now;
+let tx='🎉 Chegamos!';if(l>0){const dd=Math.floor(l/D),hh=Math.floor(l%D/36e5),mm=Math.floor(l%36e5/6e4);tx=`Faltam ${dd}d ${hh}h ${mm}min`}
+return`<div class="card"><h3>${n}</h3><div class="sm">${t.toLocaleDateString('pt-BR')}</div><div class="bar"><i style="width:${(pr*100).toFixed(1)}%"></i></div><div class="sm">${tx} · ${(pr*100).toFixed(1)}%</div></div>`}).join('')}
+setInterval(tick,1000);
+
+const G=id=>S.groups.find(x=>x.id===id);
+const A={
+cfg(){ask('Personalizar',[{k:'title',l:'Título do site',v:S.title},{k:'n1',l:'Seu nome',v:S.n1},{k:'n2',l:'Nome dela',v:S.n2},{k:'start',l:'Início da história',t:'datetime-local',v:S.start}],v=>{Object.assign(S,v);save()})},
+addG(){ask('Nova categoria',[{k:'n',l:'Nome (pode incluir emoji)',v:''}],v=>{S.groups.push({id:uid(),name:v.n,items:[]});save()})},
+delG(d){if(confirm('Excluir esta categoria e todos os itens?')){S.groups=S.groups.filter(x=>x.id!==d.g);save()}},
+addI(d){ask('Novo item',[{k:'t',l:'O que é?',v:''}],v=>{G(d.g).items.push(v.t);save()})},
+edI(d){ask('Editar item',[{k:'t',l:'Texto',v:G(d.g).items[d.i]}],v=>{G(d.g).items[d.i]=v.t;save()})},
+delI(d){G(d.g).items.splice(d.i,1);save()},
+cyc(){ask('Ajustar datas do ciclo',[{k:'last',l:'Início da última menstruação',t:'date',v:S.cycle.last},{k:'len',l:'Duração do ciclo (dias)',t:'number',v:S.cycle.len,min:21,max:45},{k:'flow',l:'Duração do fluxo (dias)',t:'number',v:S.cycle.flow,min:1,max:10}],v=>{S.cycle={last:v.last,len:+v.len,flow:+v.flow};save()})},
+pm(){calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);render()},nm(){calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);render()},
+rr(){if(!S.reasons.length)return;let n;do n=Math.floor(Math.random()*S.reasons.length);while(n===rIdx&&S.reasons.length>1);rIdx=n;render()},
+addR(){ask('Novo motivo',[{k:'t',l:'Por que você gosta dela?',v:'',area:1}],v=>{S.reasons.push(v.t);rIdx=S.reasons.length-1;save()})},
+ri(){let n;do n=Math.floor(Math.random()*IDEAS.length);while(n===iIdx);iIdx=n;render()},
+async cp(){const t=`Oi, amor! 💕 Que tal ${IDEAS[iIdx]}? Me diz um horário que fica bom pra você, que eu me organizo! — ${S.n1}`;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast('Convite copiado!')},
+addM(){ask('Novo momento',[{k:'date',l:'Data',t:'date',v:new Date().toISOString().slice(0,10)},{k:'text',l:'O que aconteceu?',v:'',area:1}],v=>{S.mem.push({id:uid(),...v});save()})},
+delM(d){S.mem=S.mem.filter(m=>m.id!==d.m);save()},
+sync(){syncDlg()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.chip a'))e.target.click()});
+
+/* ===== Firebase: login Google + sincronização por código ===== */
+let fb={};
+const lib=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.append(s)});
+async function initFB(){if(!FIREBASE_CONFIG)return;try{const v='10.12.2',b=`https://www.gstatic.com/firebasejs/${v}/firebase-`;
+await lib(b+'app-compat.js');await Promise.all([lib(b+'auth-compat.js'),lib(b+'firestore-compat.js')]);
+firebase.initializeApp(FIREBASE_CONFIG);fb.auth=firebase.auth();fb.db=firebase.firestore();
+fb.auth.onAuthStateChanged(u=>{fb.user=u;$('#syncBtn').textContent=u&&S.code?'☁ '+S.code:u?'Sincronizar':'Entrar';if(u&&S.code)listen()});}catch(e){toast('Falha ao carregar o Firebase')}}
+function listen(){if(fb.un)fb.un();fb.un=fb.db.doc('cantinhos/'+S.code).onSnapshot(s=>{if(!s.exists){push(true);return}const r=s.data();
+if(r.t>S.t){const code=S.code;S=Object.assign(structuredClone(DEF),JSON.parse(r.data),{code,t:r.t});store();render()}},()=>toast('Sem permissão no Firestore. Veja as regras.'))}
+let pt;function push(now){if(!fb.user||!S.code)return;clearTimeout(pt);pt=setTimeout(()=>{const{code,...data}=S;fb.db.doc('cantinhos/'+S.code).set({data:JSON.stringify(data),t:S.t,by:fb.user.uid}).catch(()=>toast('Erro ao sincronizar'))},now?0:600)}
+function syncDlg(){const d=$('#dlg');
+if(!FIREBASE_CONFIG){d.innerHTML=`<h3>Sincronização</h3><p>Para sincronizar, cole a configuração do Firebase na constante <b>FIREBASE_CONFIG</b> no topo do script e hospede este arquivo (Firebase Hosting, GitHub Pages…). Ative Google no Authentication e crie o Firestore. Enquanto isso, tudo fica salvo só neste navegador.</p><div class="btns"><button onclick="dlg.close()">Entendi</button></div>`;d.showModal();return}
+if(!fb.user){d.innerHTML=`<h3>Entrar</h3><p>Entre com Google para sincronizar o cantinho entre os dois.</p><div class="btns"><button class="g" onclick="dlg.close()">Fechar</button><button id="gl">Entrar com Google</button></div>`;d.showModal();$('#gl').onclick=()=>{fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(()=>{d.close();toast('Conectado!')}).catch(()=>toast('Login cancelado'))};return}
+d.innerHTML=`<h3>Código do Cantinho</h3><p class="sm">Conectado como ${esc(fb.user.email)}. Quem tiver o código acessa e edita este espaço, então compartilhe só com seu amor.</p><label>Código<input id="cc" value="${esc(S.code)}" placeholder="ex.: lua-8f3k2x9a"></label>
+<div class="btns"><button class="g" id="so">Sair</button><button class="g" id="nw">Gerar novo</button><button id="ok">Conectar</button></div>`;d.showModal();
+$('#nw').onclick=()=>{$('#cc').value='cantinho-'+Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>(x%36).toString(36)).join('')};
+$('#ok').onclick=()=>{const c=$('#cc').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');if(c.length<8){toast('Use ao menos 8 caracteres');return}S.code=c;store();d.close();$('#syncBtn').textContent='☁ '+c;listen();toast('Sincronizando…')};
+$('#so').onclick=()=>{if(fb.un)fb.un();S.code='';store();fb.auth.signOut();d.close()}}
+
+/* aviso quando embutido (Google Sites) ou sem localStorage */
+(function(){let ok=true;try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){ok=false}
+const emb=top!==self,http=/^https?:/.test(location.href);
+if(!ok||emb){const b=document.createElement('div');b.style.cssText='background:#3b2448;padding:8px 14px;font-size:13px;text-align:center';
+b.innerHTML=(ok?'':'⚠️ Salvamento local bloqueado neste modo: o que você editar pode se perder. ')+(emb&&http?'<a href="'+location.href+'" target="_blank" rel="noopener" style="color:#ffd166">Abrir em tela cheia</a> para entrar com Google e sincronizar.':'');
+if(b.innerHTML)document.body.prepend(b)}})();
+render();initFB();
+</script></body></html>
