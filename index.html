@@ -60,7 +60,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding-top:40px}
 <dialog id="dlg"></dialog><div id="toast" role="status"></div>
 <script>
 /* ===== FIREBASE: cole aqui a config do seu projeto (Console Firebase > Configurações > Seus apps > Web). Deixe null para usar só localStorage. ===== */
-const FIREBASE_CONFIG = null; // ex.: {apiKey:"...",authDomain:"...",projectId:"...",appId:"..."}
+const FIREBASE_CONFIG = {apiKey:"AIzaSyC3U7qjvYJjAIxGhIGZeEXlimerRxa9bps",authDomain:"nosso-cantinho-dd250.firebaseapp.com",projectId:"nosso-cantinho-dd250",storageBucket:"nosso-cantinho-dd250.firebasestorage.app",messagingSenderId:"914173356368",appId:"1:914173356368:web:d3b038b81f08f814ffa455"}; // ex.: {apiKey:"...",authDomain:"...",projectId:"...",appId:"..."}
 
 const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
