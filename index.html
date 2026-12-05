@@ -55,7 +55,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding-top:40px}
 @media(max-width:520px){.cnt{gap:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<nav><div class="w"><a href="#inicio">Início</a><a href="#marcos">Marcos</a><a href="#guia">Sobre ela</a><a href="#ciclo">Ciclo</a><a href="#surpresas">Surpresas</a><a href="#memorias">Memórias</a><span class="sp"></span><button class="g" data-a="sync" id="syncBtn">Sincronizar</button></div></nav>
+<nav><div class="w"><button class="g" data-a="sync" id="syncBtn" style="flex:none">☁ Entrar / Sincronizar</button><a href="#inicio">Início</a><a href="#marcos">Marcos</a><a href="#guia">Sobre ela</a><a href="#ciclo">Ciclo</a><a href="#surpresas">Surpresas</a><a href="#memorias">Memórias</a></div></nav>
 <main class="w" id="app"></main>
 <dialog id="dlg"></dialog><div id="toast" role="status"></div>
 <script>
@@ -157,7 +157,7 @@ const lib=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=
 async function initFB(){if(!FIREBASE_CONFIG)return;if(location.protocol==='file:'){toast('Abra pelo endereço do GitHub Pages: o login não funciona com o arquivo aberto direto');return}try{const v='10.12.2',b=`https://www.gstatic.com/firebasejs/${v}/firebase-`;
 await lib(b+'app-compat.js');await Promise.all([lib(b+'auth-compat.js'),lib(b+'firestore-compat.js')]);
 firebase.initializeApp(FIREBASE_CONFIG);fb.auth=firebase.auth();fb.db=firebase.firestore();
-fb.auth.onAuthStateChanged(u=>{fb.user=u;$('#syncBtn').textContent=u&&S.code?'☁ '+S.code:u?'Sincronizar':'Entrar';if(u&&S.code)listen()});}catch(e){console.error(e);toast('Firebase: '+(e&&(e.code||e.message)||'falha ao carregar scripts'))}}
+fb.auth.onAuthStateChanged(u=>{fb.user=u;$('#syncBtn').textContent=u&&S.code?'☁ '+S.code:u?'☁ Sincronizar':'☁ Entrar / Sincronizar';if(u&&S.code)listen()});}catch(e){console.error(e);toast('Firebase: '+(e&&(e.code||e.message)||'falha ao carregar scripts'))}}
 function listen(){if(fb.un)fb.un();fb.un=fb.db.doc('cantinhos/'+S.code).onSnapshot(s=>{if(!s.exists){push(true);return}const r=s.data();
 if(r.t>S.t){const code=S.code;S=Object.assign(structuredClone(DEF),JSON.parse(r.data),{code,t:r.t});store();render()}},()=>toast('Sem permissão no Firestore. Veja as regras.'))}
 let pt;function push(now){if(!fb.user||!S.code)return;clearTimeout(pt);pt=setTimeout(()=>{const{code,...data}=S;fb.db.doc('cantinhos/'+S.code).set({data:JSON.stringify(data),t:S.t,by:fb.user.uid}).catch(()=>toast('Erro ao sincronizar'))},now?0:600)}
